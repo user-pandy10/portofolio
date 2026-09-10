@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Pandy DKV Teacher & Android Developer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS khusus untuk Layout Hero dengan Logo/Foto Blob seperti SIPKL -->
+    <style>
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        /* Container Bingkai Blob Logo / Foto */
+        .blob-img-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Efek Blob / Lingkaran Merah dibelakang foto */
+        .blob-img-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e50914;
+            border-radius: 50%;
+            z-index: 1;
+            transform: translate(8px, 8px);
+            opacity: 0.9;
+            filter: blur(2px);
+        }
+
+        .blob-img-container img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.25);
+            background: #fff;
+        }
+
+        /* Responsif Tampilan HP */
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-socials, .hero-btns {
+                justify-content: center;
+            }
+            .blob-img-container {
+                width: 230px;
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">KUN<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            
+            <!-- Teks Hero (Kiri) -->
+            <div class="hero-text">
+                <p>Welcome to my portfolio</p>
+                <h1>Hi, I'm Pandy</h1>
+                <h2>DKV Teacher & Android Developer</h2>
+                
+                <div class="hero-btns">
+                    <a href="#projects" class="btn">Lihat Proyek</a>
+                    <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+                </div>
+
+                <!-- Social Media Ikon -->
+                <div class="hero-socials">
+                    <a href="https://wa.me/6282372421673" target="_blank" rel="noopener noreferrer" class="wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://instagram.com/pandy.s_314" target="_blank" rel="noopener noreferrer" class="ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@pandy.s_314" target="_blank" rel="noopener noreferrer" class="tt" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Display Logo / Foto dengan Bingkai Blob Merah (Kanan) -->
+            <div class="blob-img-container">
+                <!-- Ganti 'SIPKL.png' atau 'pandy.jpeg' sesuai nama file logo/foto Anda -->
+                <img src="pandy.jpeg" alt="Pandy Showcase Logo">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <div class="about-container">
+            <div class="about-img">
+                <img src="pandy.jpeg" alt="Pandy - Guru DKV & Developer">
+            </div>
+            <div class="about-text">
+                <h3>Educator, Designer & Developer</h3>
+                <p>Saya merupakan Guru Desain Komunikasi Visual (DKV) di salah satu sekolah negeri yang memiliki ketertarikan dan pengalaman dalam bidang desain, teknologi informasi, serta pengembangan aplikasi berbasis Android.</p>
+                <p>Dalam menjalankan peran sebagai pendidik, saya berkomitmen untuk mengembangkan pembelajaran yang kreatif, inovatif, dan relevan dengan perkembangan teknologi serta kebutuhan dunia industri.</p>
+                <p>Selain mengajar, saya aktif mengembangkan aplikasi berbasis Android sebagai bagian dari upaya memanfaatkan teknologi untuk menyelesaikan berbagai permasalahan dan meningkatkan efektivitas pekerjaan di lingkungan pendidikan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>Skills & Expertise</h2>
+        <p class="subtitle">Keahlian profesional di bidang Desain, IT, dan Pendidikan</p>
+        <div class="skills-container">
+            
+            <div class="skill-box">
+                <div class="skill-info">
+                    <span>UI/UX & Visual Design</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-info">
+                    <span>Graphic & Digital Media Design</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-info">
+                    <span>Android Application Development</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-info">
+                    <span>Educational Technology Integration</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2>Featured Projects</h2>
+        <p class="subtitle">Aplikasi dan hasil karya yang telah saya kembangkan</p>
+
+        <div class="projects-grid">
+            
+            <!-- Proyek 1: SIPKL -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="SIPKLLL.png" alt="SIPKL - Sistem Informasi PKL">
+                    <span class="project-tag">Android App</span>
+                </div>
+                <div class="project-content">
+                    <h3>SIPKL - Sistem Informasi PKL</h3>
+                    <p>Sistem informasi digital untuk manajemen dan pemantauan kegiatan Praktik Kerja Lapangan (PKL) siswa. Memudahkan absensi harian, jurnal kegiatan, hingga rekap absensi secara real-time.</p>
+                    
+                    <div class="tech-stack">
+                        <span>Kotlin</span>
+                        <span>Android Native</span>
+                        <span>Firebase</span>
+                        <span>Cloudinary</span>
+                    </div>
+                    
+                    <div class="project-links">
+                        <a href="sipkl.html" target="_blank" class="btn-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Aplikasi
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 2: Aplikasi Media Pembelajaran -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="media-pembelajaran.png" alt="Aplikasi Pembelajaran DKV">
+                    <span class="project-tag">Android App</span>
+                </div>
+                <div class="project-content">
+                    <h3>Aplikasi Media Pembelajaran DKV</h3>
+                    <p>Aplikasi Android interaktif yang dirancang khusus untuk mendukung materi pembelajaran Desain Komunikasi Visual, dilengkapi modul interaktif dan galeri karya siswa.</p>
+                    
+                    <div class="tech-stack">
+                        <span>Flutter</span>
+                        <span>Firebase</span>
+                        <span>Figma</span>
+                    </div>
+                    
+                    <div class="project-links">
+                        <a href="#" class="btn-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Detail Proyek
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Get In Touch</h2>
+        <p class="subtitle">Tertarik untuk berkolaborasi atau berdiskusi seputar pendidikan dan teknologi?</p>
+        
+        <div class="contact-container">
+            <div class="contact-buttons">
+                <!-- Tombol Email -->
+                <a href="mailto:pandipangkalpinang@gmail.com" class="btn">
+                    <i class="fa-regular fa-envelope"></i> Email Saya
+                </a>
+                
+                <!-- Tombol WhatsApp & Media Sosial -->
+                <a href="https://wa.me/6282372421673" target="_blank" rel="noopener noreferrer" class="btn-social whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://instagram.com/pandy.s_314" target="_blank" rel="noopener noreferrer" class="btn-social instagram">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="https://tiktok.com/@pandy.s_314" target="_blank" rel="noopener noreferrer" class="btn-social tiktok">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">KUN<span>.</span></div>
+        <div class="footer-socials">
+            <a href="https://wa.me/6282372421673" target="_blank" rel="noopener noreferrer" class="wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com/pandy.s_314" target="_blank" rel="noopener noreferrer" class="ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com/@pandy.s_314" target="_blank" rel="noopener noreferrer" class="tt" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPKL Showcase | Pandy Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Styling khusus untuk Scroll Kesamping & Ukuran Asli Gambar UI -->
+    <style>
+        /* Container Horizontal Scroll khusus Section Screens */
+        #screens .projects-grid {
+            display: flex !important;
+            grid-template-columns: none !important; /* Timpa layout grid bawaan */
+            overflow-x: auto !important;
+            gap: 20px;
+            padding: 10px 5px 20px 5px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Kartu tiap Layar UI */
+        #screens .project-card {
+            flex: 0 0 auto !important;
+            width: 270px; /* Lebar proporsional untuk mockup HP */
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container Gambar UI */
+        #screens .project-img {
+            position: relative;
+            width: 100%;
+            height: auto; /* Menyesuaikan tinggi asli foto */
+            background: #121212;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menjaga foto agar sesuai ukuran/rasio aslinya tanpa terpotong */
+        #screens .project-img img {
+            width: 100%;
+            height: auto; /* Rasio asli foto */
+            object-fit: contain; 
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #screens .project-img img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Kustomisasi Scrollbar Merah */
+        #screens .projects-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 10px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-thumb:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">KUN<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#screens">Tampilan Layar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            
+            <!-- Teks Sebelah Kiri -->
+            <div class="hero-text">
+                <p>Android Project Showcase</p>
+                <h1>Hi, <br>Ini Proyek <span style="color: #e50914;">SIPKL</span></h1>
+                <h2>Sistem Informasi Praktik Kerja Lapangan Berbasis Android</h2>
+                
+                <div class="tech-stack" style="margin: 20px 0;">
+                    <span>Kotlin</span>
+                    <span>Android Native</span>
+                    <span>Firebase</span>
+                    <span>Cloudinary</span>
+                </div>
+
+                <div class="hero-btns">
+                    <a href="index.html#projects" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+                    <a href="https://wa.me/6282372421673" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Diskusi Proyek</a>
+                </div>
+            </div>
+
+            <!-- Foto dengan Bentuk Blob Merah Sebelah Kanan -->
+            <div class="blob-img-container">
+                <img src="SIPKL.png" alt="Pandy - Developer SIPKL">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="about">
+        <h2>Tentang Aplikasi</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Latar Belakang & Tujuan</h3>
+                <p>SIPKL dikembangkan untuk memodernisasi proses pemantauan kegiatan Praktik Kerja Lapangan (PKL) siswa. Aplikasi ini menggantikan pencatatan manual dengan sistem terintegrasi yang memudahkan siswa, guru pembimbing, dan pihak industri.</p>
+                <p>Dengan integrasi absensi realtime dan validasi foto kegiatan harian, pihak sekolah dapat memastikan kehadiran siswa di lokasi industri secara akurat dan akuntabel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="projects">
+        <h2>Fitur Utama</h2>
+        <p class="subtitle">Modul fungsional di dalam aplikasi SIPKL</p>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-location-dot" style="color: #e50914;"></i> Presensi Realtime</h3>
+                    <p>Memvalidasi kehadiran siswa berdasarkan jam masuk dan pulang secara otomatis.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-book" style="color: #e50914;"></i> Jurnal Harian</h3>
+                    <p>Siswa mengunggah laporan kegiatan harian beserta foto dokumentasi hasil kerja secara langsung dari aplikasi.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-chart-line" style="color: #e50914;"></i> Dashboard Guru</h3>
+                    <p>Panel rekapitulasi kehadiran, verifikasi jurnal harian, serta indikator status siswa bimbingan secara sistematis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screens Section (Tampilan Layar Kesamping) -->
+    <section id="screens" class="projects">
+        <h2>Tampilan Layar Aplikasi</h2>
+        <p class="subtitle">Geser kesamping & klik gambar untuk melihat ukuran penuh</p>
+
+        <div class="projects-grid">
+            
+            <!-- Layar 01 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="1.jpeg" alt="Splashscreen">
+                    <span class="project-tag">Layar 01</span>
+                </div>
+                <div class="project-content">
+                    <h3>Splashscreen</h3>
+                    <p>Tampilan awal sebelum masuk ke halaman login.</p>
+                </div>
+            </div>
+
+            <!-- Layar 02 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="2.jpeg" alt="Halaman Login">
+                    <span class="project-tag">Layar 02</span>
+                </div>
+                <div class="project-content">
+                    <h3>Halaman Login</h3>
+                    <p>Autentikasi akun siswa, guru pembimbing, dan admin dengan keamanan Firebase Auth.</p>
+                </div>
+            </div>
+
+            <!-- Layar 03 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="3.jpeg" alt="Halaman Register">
+                    <span class="project-tag">Layar 03</span>
+                </div>
+                <div class="project-content">
+                    <h3>Halaman Register</h3>
+                    <p>Untuk membuat akun yang akan terintegrasi Firebase Auth.</p>
+                </div>
+            </div>
+
+            <!-- Layar 04 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="4.jpeg" alt="Form Input Jurnal">
+                    <span class="project-tag">Layar 04</span>
+                </div>
+                <div class="project-content">
+                    <h3>Form Profil Industri</h3>
+                    <p>Formulir pengisian tempat industri dan foto profil industri</p>
+                </div>
+            </div>
+
+            <!-- Layar 05 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="5.jpeg" alt="Riwayat Presensi">
+                    <span class="project-tag">Layar 05</span>
+                </div>
+                <div class="project-content">
+                    <h3>Form Input Jurnal  </h3>
+                    <p>Formulir pengisian rincian kegiatan harian beserta fitur pengunggahan dokumentasi foto.</p>
+                </div>
+            </div>
+
+            <!-- Layar 06 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="6.jpeg" alt="Galeri Kegiatan">
+                    <span class="project-tag">Layar 06</span>
+                </div>
+                <div class="project-content">
+                    <h3>Presensi</h3>
+                    <p>Daftar catatan kehadiran harian siswa yang dikelompokkan berdasarkan bulan dan status.</p>
+                </div>
+            </div>
+
+            <!-- Layar 07 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="7.jpeg" alt="Dashboard Guru">
+                    <span class="project-tag">Layar 07</span>
+                </div>
+                <div class="project-content">
+                    <h3>Dashboard Guru</h3>
+                    <p>Panel monitoring khusus guru pembimbing untuk memantau seluruh siswa bimbingan.</p>
+                </div>
+            </div>
+
+            <!-- Layar 08 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="8.jpeg" alt="Verifikasi Jurnal">
+                    <span class="project-tag">Layar 08</span>
+                </div>
+                <div class="project-content">
+                    <h3>Cover Laporan</h3>
+                    <p>Cover laporan yang otomatis tersimpan dan siap cetak.</p>
+                </div>
+            </div>
+
+            <!-- Layar 09 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="9.jpeg" alt="Rekap & Export PDF">
+                    <span class="project-tag">Layar 09</span>
+                </div>
+                <div class="project-content">
+                    <h3>Profil Industri</h3>
+                    <p>Berisi Profil industri sesuai dengan tempat PKL</p>
+                </div>
+            </div>
+
+            <!-- Layar 10 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="10.jpeg" alt="Profil & Pengaturan">
+                    <span class="project-tag">Layar 10</span>
+                </div>
+                <div class="project-content">
+                    <h3>Rekap Absensi</h3>
+                    <p>Daftar catatan kehadiran harian siswa yang dikelompokkan berdasarkan bulan dan status.</p>
+                </div>
+            </div>
+
+            <!-- Layar 11 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="11.jpeg" alt="Pusat Notifikasi">
+                    <span class="project-tag">Layar 11</span>
+                </div>
+                <div class="project-content">
+                    <h3>Jurnal Harian</h3>
+                    <p>Galeri jurnal harian siswa selama waktu PKL</p>
+                </div>
+            </div>
+
+            <!-- Layar 12 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="12.jpeg" alt="Statistik & Grafik">
+                    <span class="project-tag">Layar 12</span>
+                </div>
+                <div class="project-content">
+                    <h3>Rekrut Siswa </h3>
+                    <p>Memilih siswa bimbingan sesuai dengan tempat industri</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modal Element Preview Image -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg" alt="Pratinjau Layar Penuh">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">KUN<span>.</span></div>
+        <div class="footer-socials">
+            <a href="https://wa.me/6282372421673" target="_blank" rel="noopener noreferrer" class="wa"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com/pandy.s_314" target="_blank" rel="noopener noreferrer" class="ig"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com/@pandy.s_314" target="_blank" rel="noopener noreferrer" class="tt"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Lightbox Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            const captionText = document.getElementById("caption");
+            const closeBtn = document.querySelector(".modal-close");
+
+            const uiImages = document.querySelectorAll("#screens .project-img img");
+
+            uiImages.forEach(img => {
+                img.addEventListener("click", function () {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    captionText.innerText = this.alt;
+                    document.body.style.overflow = "hidden";
+                });
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeModal();
+                }
+            });
+
+            function closeModal() {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+
+</body>
+</html>
