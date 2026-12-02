@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting Showcase | Pandy Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Styling khusus untuk Scroll Kesamping & Ukuran Asli Gambar UI -->
+    <style>
+        /* Container Horizontal Scroll khusus Section Screens */
+        #screens .projects-grid {
+            display: flex !important;
+            grid-template-columns: none !important; /* Timpa layout grid bawaan */
+            overflow-x: auto !important;
+            gap: 20px;
+            padding: 10px 5px 20px 5px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Kartu tiap Layar UI */
+        #screens .project-card {
+            flex: 0 0 auto !important;
+            width: 270px; /* Lebar proporsional untuk mockup HP */
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container Gambar UI */
+        #screens .project-img {
+            position: relative;
+            width: 100%;
+            height: auto; /* Menyesuaikan tinggi asli foto */
+            background: #121212;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menjaga foto agar sesuai ukuran/rasio aslinya tanpa terpotong */
+        #screens .project-img img {
+            width: 100%;
+            height: auto; /* Rasio asli foto */
+            object-fit: contain; 
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #screens .project-img img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Kustomisasi Scrollbar Merah */
+        #screens .projects-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 10px;
+        }
+
+        #screens .projects-grid::-webkit-scrollbar-thumb:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">KUN<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#screens">Tampilan Layar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            
+            <!-- Teks Sebelah Kiri -->
+            <div class="hero-text">
+                <p>Android Project Showcase</p>
+                <h1>Hi, <br>Ini Proyek <span style="color: #e50914;">E-Voting Pilketos</span></h1>
+                <h2>Sistem Pemilihan Ketua Osis Berbasis Voting</h2>
+                
+                <div class="tech-stack" style="margin: 20px 0;">
+                    <span>HTML</span>
+                    <span>FIGMA</span>
+                    <span>GITHUB</span>
+                    
+                </div>
+
+                <div class="hero-btns">
+                    <a href="index.html#projects" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+                    <a href="https://wa.me/6282372421673" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Diskusi Proyek</a>
+                </div>
+            </div>
+
+            <!-- Foto dengan Bentuk Blob Merah Sebelah Kanan -->
+            <div class="blob-img-container">
+                <img src="Pilketoss.jpg" alt="Pandy - Developer E-Voting">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="about">
+        <h2>Tentang Aplikasi</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Latar Belakang & Tujuan</h3>
+                <p>Aplikasi E-Voting dikembangkan untuk mendigitalisasi proses pemungutan suara agar lebih cepat, transparan, dan efisien. Sistem ini menggantikan metode pencoblosan konvensional dengan platform digital yang meminimalkan kecurangan serta kesalahan penghitungan suara.</p>
+                <p>Dengan sistem validasi pemilih satu akun satu suara (one man, one vote) dan pemantauan hasil secara realtime, panitia penyelenggara dapat mengelola pemilihan dengan akuntabilitas tinggi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="projects">
+        <h2>Fitur Utama</h2>
+        <p class="subtitle">Modul fungsional di dalam aplikasi E-Voting</p>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-user-shield" style="color: #e50914;"></i> Verifikasi Pemilih</h3>
+                    <p>Autentikasi identitas pemilih dan validasi hak suara untuk mencegah pemilihan ganda.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-user-shield" style="color: #e50914;"></i> Scan Barcode</h3>
+                    <p>scan barcode untuk autentikasi akun pemilih.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-user-shield" style="color: #e50914;"></i> Cetak Barcode</h3>
+                    <p>Halaman untuk mencetak barcode pemilih</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-check-to-slot" style="color: #e50914;"></i> Bilik Suara Digital</h3>
+                    <p>Antarmuka pemilihan kandidat lengkap dengan informasi profil, visi, dan misi masing-masing calon.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3><i class="fa-solid fa-chart-pie" style="color: #e50914;"></i> Quick Count Realtime</h3>
+                    <p>Perhitungan perolehan suara secara langsung dalam bentuk grafik dan persentase begitu suara masuk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screens Section (Tampilan Layar Kesamping) -->
+    <section id="screens" class="projects">
+        <h2>Tampilan Layar Aplikasi</h2>
+        <p class="subtitle">Geser kesamping & klik gambar untuk melihat ukuran penuh</p>
+
+        <div class="projects-grid">
+            
+            <!-- Layar 01 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="scan.png" alt="Scan Barcode">
+                    <span class="project-tag">Layar 01</span>
+                </div>
+                <div class="project-content">
+                    <h3>Scan Barcode</h3>
+                    <p>Scan Barcode untuk autentikasi akun pemilih.</p>
+                </div>
+            </div>
+
+            <!-- Layar 02 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="verifikasi.png" alt="Bilik Suara">
+                    <span class="project-tag">Layar 02</span>
+                </div>
+                <div class="project-content">
+                    <h3>Bilik Suara</h3>
+                    <p>Halaman untuk memilih pasangan calon ketua dan wakil ketua osis</p>
+                </div>
+            </div>
+
+            <!-- Layar 03 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="panel.png" alt="Panel Panitia">
+                    <span class="project-tag">Layar 03</span>
+                </div>
+                <div class="project-content">
+                    <h3>Panel Panitia</h3>
+                    <p>Halaman kontrol panitia untuk akses aplikasi e voting.</p>
+                </div>
+            </div>
+
+            <!-- Layar 04 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="barcode.png" alt="Barcode">
+                    <span class="project-tag">Layar 04</span>
+                </div>
+                <div class="project-content">
+                    <h3>Cetak Barcode</h3>
+                    <p>Halaman untuk mencetak barcode pemilih.</p>
+                </div>
+            </div>
+
+            <!-- Layar 05 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="quick.png" alt="Hasil Quick Count">
+                    <span class="project-tag">Layar 05</span>
+                </div>
+                <div class="project-content">
+                    <h3>Hasil Quick Count</h3>
+                    <p>Grafik perolehan suara sementara dan total partisipasi pemilih secara realtime.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modal Element Preview Image -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg" alt="Pratinjau Layar Penuh">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">KUN<span>.</span></div>
+        <div class="footer-socials">
+            <a href="https://wa.me/6282372421673" target="_blank" rel="noopener noreferrer" class="wa"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com/pandy.s_314" target="_blank" rel="noopener noreferrer" class="ig"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com/@pandy.s_314" target="_blank" rel="noopener noreferrer" class="tt"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Lightbox Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            const captionText = document.getElementById("caption");
+            const closeBtn = document.querySelector(".modal-close");
+
+            const uiImages = document.querySelectorAll("#screens .project-img img");
+
+            uiImages.forEach(img => {
+                img.addEventListener("click", function () {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    captionText.innerText = this.alt;
+                    document.body.style.overflow = "hidden";
+                });
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeModal();
+                }
+            });
+
+            function closeModal() {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+
+</body>
+</html>
